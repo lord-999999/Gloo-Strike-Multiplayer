@@ -5,7 +5,113 @@
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="google-site-verification" content="yErvq60WenpeMoBbn-tkLK8Q7ZSbUaB2nW1bIoU51LE" />
- <title>Gloo Strike</title>
+ <!-- Primary SEO & Crawler Meta Tags -->
+<title>Gloo Strike - Free Online 3D Third-Person Shooter & Battle Royale Game</title>
+<meta name="title" content="Gloo Strike - Free Online 3D Third-Person Shooter & Battle Royale Game">
+<meta name="description" content="Play Gloo Strike online for free! An action-packed 3D third-person shooter inspired by Free Fire featuring multiplayer (4v4 Team Deathmatch, 1v1, Duo Battle Royale), single-player bot training, gloo walls, pets, character powers, rank-ups, and unlockables.">
+<meta name="keywords" content="Gloo Strike, Gloo Strike Multiplayer, third person shooter, browser battle royale, online 3D shooter game, Free Fire style browser game, gloo wall game, free multiplayer shooter, PALMEGA games, Alamin Opemipo Abisiga, HTML5 3D shooter, unblocked shooter games">
+<!-- PWA & Installable Web App Meta Tags -->
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gloo Strike">
+<meta name="application-name" content="Gloo Strike">
+<meta name="theme-color" content="#111111">
+
+<!-- App Icons (Make sure icon-192.png and icon-512.png exist in your repo) -->
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+
+<!-- Author & Publisher Information -->
+<meta name="author" content="Alamin Opemipo Abisiga, PALMEGA">
+<meta name="creator" content="Alamin Opemipo Abisiga">
+<meta name="publisher" content="PALMEGA">
+<meta name="copyright" content="PALMEGA - Founded by Alamin Opemipo Abisiga">
+
+<!-- Search Engine Crawler & Indexing Directives -->
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="bingbot" content="index, follow">
+<meta name="revisit-after" content="3 days">
+<meta name="rating" content="general">
+<meta name="distribution" content="global">
+<meta name="language" content="English">
+
+<!-- Canonical URL (Prevents duplicate URL indexing issues) -->
+<link rel="canonical" href="https://github.io">
+
+<!-- Open Graph / Facebook / WhatsApp / Discord Preview Tags -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PALMEGA Games">
+<meta property="og:url" content="https://github.io">
+<meta property="og:title" content="Gloo Strike - Free Online 3D Third-Person Shooter">
+<meta property="og:description" content="Jump into Gloo Strike! Deploy gloo walls, unlock cool pets, rank up, and battle in 4v4 Team Deathmatch, 1v1, or Free-for-All modes right in your browser.">
+<meta property="og:locale" content="en_US">
+<!-- Optional: Replace the URL below if you upload a screenshot/banner image named preview.png to your repo -->
+<meta property="og:image" content="https://github.io">
+
+<!-- Twitter / X Card Tags -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://github.io">
+<meta name="twitter:title" content="Gloo Strike - Free Online 3D Third-Person Shooter">
+<meta name="twitter:description" content="Play Gloo Strike in your browser! Features multiplayer & single-player modes, gloo walls, pets, rank-ups, and custom maps. Created by Alamin Opemipo Abisiga (PALMEGA).">
+<meta name="twitter:image" content="https://github.io">
+
+<!-- Mobile Web App & Theme Styling -->
+<meta name="theme-color" content="#111111">
+<meta name="application-name" content="Gloo Strike">
+<meta name="apple-mobile-web-app-title" content="Gloo Strike">
+<meta name="mobile-web-app-capable" content="yes">
+
+<!-- Structured Data (JSON-LD) for Google Rich Results -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Gloo Strike",
+  "alternateName": "Gloo Strike Multiplayer",
+  "url": "https://github.io",
+  "description": "Gloo Strike is a free-to-play 3D third-person shooter browser game inspired by battle royale shooters, featuring gloo walls, pets, character powers, rank-ups, unlockables, single-player bot training, and online multiplayer modes.",
+  "genre": [
+    "Third-Person Shooter",
+    "Action",
+    "Battle Royale",
+    "Multiplayer"
+  ],
+  "gamePlatform": [
+    "Web Browser",
+    "PC",
+    "Mobile Web"
+  ],
+  "playMode": [
+    "MultiPlayer",
+    "SinglePlayer"
+  ],
+  "applicationCategory": "Game",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Alamin Opemipo Abisiga"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "PALMEGA",
+    "founder": {
+      "@type": "Person",
+      "name": "Alamin Opemipo Abisiga"
+    }
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org"
+  }
+}
+</script>
+
  <style>
   *{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%;overflow:hidden;background:#0b1020;color:#fff;font:600 14px system-ui,sans-serif;touch-action:none}
@@ -737,6 +843,12 @@ const FBCFG = {
    c.hp=m.hp;c.down=m.down;c.cur=m.cur||0;c.mv=m.mv||0;c.cr=m.cr||0;c.bush=m.bush||0;c.name=m.name||c.name}
   fbInit();
  </script>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+</script>
+
 </body>
 
 </html>
