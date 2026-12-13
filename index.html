@@ -789,9 +789,11 @@
   gl.enableVertexAttribArray(auv);gl.vertexAttribPointer(auv,2,gl.FLOAT,false,32,24);
   gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(document.body.classList.contains('light')?.72:.46,document.body.classList.contains('light')?.86:.62,document.body.classList.contains('light')?.98:.82,1);
   const mM=new Float32Array(16);
+      let AUTO_SHADOW=0;
    function box(x,y,z,ry,sx,sy,sz,c,a){const s=Math.sin(ry),k=Math.cos(ry),m=mM;m[0]=k*sx;m[1]=0;m[2]=-s*sx;m[3]=0;m[4]=0;m[5]=sy;m[6]=0;m[7]=0;m[8]=s*sz;m[9]=0;m[10]=k*sz;m[11]=0;m[12]=x;m[13]=y;m[14]=z;m[15]=1;
-   if(SHADOW_PASS){const gy=SHADOW_GY+.018,h=Math.max(0,y-SHADOW_GY);m[1]=m[5]=m[9]=0;m[12]+=h*.4;m[13]=gy;m[14]+=h*.3;gl.uniformMatrix4fv(uM,false,m);gl.bindTexture(gl.TEXTURE_2D,whiteTex);gl.uniform4f(uC,0,0,0,.32);shape(sx,sy,sz,c);return}
+   if(SHADOW_PASS||(AUTO_SHADOW&&sy>.12&&sx<60&&sz<60)){const gy=(SHADOW_PASS?SHADOW_GY:0)+.016,h=Math.max(0,y-(SHADOW_PASS?SHADOW_GY:0));const sm=new Float32Array(m);sm[1]=sm[5]=sm[9]=0;sm[12]+=h*.4;sm[13]=gy;sm[14]+=h*.3;gl.uniformMatrix4fv(uM,false,sm);gl.uniform1f(uFit,0);gl.bindTexture(gl.TEXTURE_2D,whiteTex);gl.uniform4f(uC,0,0,0,.26);shape(sx,sy,sz,c);if(SHADOW_PASS)return}
          gl.uniformMatrix4fv(uM,false,m);if(ACTIVE_TEX){const fm=SKIN_FIT[ACTIVE_SKIN]||0;gl.uniform1f(uFit,(ACTIVE_SKIN.startsWith('b_')||ACTIVE_SKIN.startsWith('c_'))?(fm===2?1:0):(fm?1:0));gl.bindTexture(gl.TEXTURE_2D,ACTIVE_TEX);gl.uniform4f(uC,1,1,1,a===undefined?GA:a);gl.uniform3f(uBc,c?c[0]:1,c?c[1]:1,c?c[2]:1)}else{gl.uniform1f(uFit,0);gl.bindTexture(gl.TEXTURE_2D,whiteTex);gl.uniform4f(uC,c[0],c[1],c[2],a===undefined?GA:a)}shape(sx,sy,sz,c)}
+
 
 
 
@@ -1498,11 +1500,14 @@ if(wq===WP.scythe)aurafx(rhj,0,0,.95,[.7,.4,1],tm,6,.36,.55);if(c.fl>0&&!wq.mele
   function render(){gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);if(!P)return;
  const cx=cp[0],cz=cp[2],cull=MS>100?105:130;
  VPm=mul(persp(scope?.28:1,cv.width/cv.height,.1,160),look(cp,[cx+D[0],cp[1]+D[1],cz+D[2]]));gl.uniformMatrix4fv(uV,false,VPm);
- scenery({x:cx,y:-.1,z:cz,w:320,h:.2,l:320,c:[.36,.55,.3]},'ground');
+  scenery({x:cx,y:-.1,z:cz,w:320,h:.2,l:320,c:[.36,.55,.3]},'ground');
 
+   AUTO_SHADOW=1;
    for(let i=0,n=V.length;i<n;i++){const b=V[i];if(Math.abs(b.x-cx)>cull+b.w*.5||Math.abs(b.z-cz)>cull+b.l*.5)continue;const cat=b.h===.02?'grass':(b.w===2.4&&b.h===2.2)?'leaves':'bush';scenery(b,cat)}
 
-   for(let i=0,n=W.length;i<n;i++){const b=W[i];if(!b.a){if(Math.abs(b.x-cx)>cull+b.w*.5||Math.abs(b.z-cz)>cull+b.l*.5)continue;if(b.k==='furn'&&(Math.abs(b.x-cx)>42||Math.abs(b.z-cz)>42))continue;scenery(b,b.k?b.k:i<4?'mainwall':b.w===.5&&b.h===2.4?'trunk':Math.max(b.w,b.l)>=Math.min(b.w,b.l)*2.5?'wall':b.h>=.5?'block':null)}}
+   for(let i=0,n=W.length;i<n;i++){const b=W[i];if(!b.a){if(Math.abs(b.x-cx)>cull+b.w*.5||Math.abs(b.z-cz)>cull+b.l*.5)continue;if(b.k==='furn'&&(Math.abs(b.x-cx)>42||Math.abs(b.z-cz)>42))continue;if(b.k==='hfloor'||b.k==='furn')AUTO_SHADOW=0;scenery(b,b.k?b.k:i<4?'mainwall':b.w===.5&&b.h===2.4?'trunk':Math.max(b.w,b.l)>=Math.min(b.w,b.l)*2.5?'wall':b.h>=.5?'block':null);AUTO_SHADOW=1}}
+   AUTO_SHADOW=0;
+
    const tm=performance.now()/1000,bob=.1*Math.sin(tm*3);
    for(let i=0,n=K.length;i<n;i++){const k=K[i];if(k.t<=0&&Math.abs(k.x-cx)<cull&&Math.abs(k.z-cz)<cull){const y=.6+bob;box(k.x,y,k.z,tm,.6,.45,.45,[.95,.95,.95]);box(k.x,y,k.z,tm,.45,.12,.5,[.9,.1,.1]);box(k.x,y,k.z,tm,.12,.35,.5,[.9,.1,.1])}}
       for(let i=0,n=CARS.length;i<n;i++){const v=CARS[i];if(Math.abs(v.x-cx)<cull+10&&Math.abs(v.z-cz)<cull+10){SHADOW_GY=fl(v.x,v.z,v.y||0);drawShadow(()=>carDraw(v));carDraw(v)}}
@@ -1520,7 +1525,10 @@ if(wq===WP.scythe)aurafx(rhj,0,0,.95,[.7,.4,1],tm,6,.36,.55);if(c.fl>0&&!wq.mele
    if(CAGE)drawCages(tm);
    if(SZ){const N=36,r=SZ.r,sl=6.283*r/N+.6;for(let i=0;i<N;i++){const a=i/N*6.283,x=Math.sin(a)*r,z=Math.cos(a)*r;if(Math.abs(x-cx)>95||Math.abs(z-cz)>95)continue;box(x,7,z,a,sl,16,.5,SZ.on?[1,.25,.25]:[.2,.5,1],.24)}}
    for(let i=0,n=P.length;i<n;i++){const c=P[i];if(c.dead<=0&&c.bush>0&&(c.pk=='aura'||c.pk=='omega')&&Math.abs(c.x-cx)<cull&&Math.abs(c.z-cz)<cull){const ac=c.isP&&PM[SAVE.eq.A]&&SAVE.perks[SAVE.eq.A]?PM[SAVE.eq.A].col:[.9,.2,.2],q=CFG.auraR*2;box(c.x,c.y+1,c.z,tm,q,q,q,ac,.12)}}
+            AUTO_SHADOW=1;
       for(let i=0,n=W.length;i<n;i++){const b=W[i];if(b.a&&Math.abs(b.x-cx)<cull+10&&Math.abs(b.z-cz)<cull+10){if(b.gsk&&SKIN_TEX[b.gsk]){useSkin(b.gsk,()=>box(b.x,b.y,b.z,b.ry||0,b.w,b.sz||b.h,b.l,b.c,b.a))}else scenery(b,'wall',b.ry,b.a)}}
+      AUTO_SHADOW=0;
+
 
    gl.depthMask(true)}
 
